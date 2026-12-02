@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratoire Qualité - Explication Visuelle, Vocale et Guide de Tracé</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+      padding: 14px;
+    }
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .header {
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: center;
+      margin-bottom: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .header h1 {
+      font-size: 1.35rem;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+    .header .summary {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .header .status {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #34d399;
+      margin-top: 4px;
+    }
+    .scene-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    .canvas-box {
+      background: #0b1120;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 8px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 400px;
+    }
+    .guide-box {
+      background: #064e3b;
+      color: #a7f3d0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      margin-bottom: 7px;
+      text-align: left;
+    }
+    .sub-box {
+      background: #172554;
+      color: #fde047;
+      font-size: 0.94rem;
+      padding: 9px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.92; }
+    .step-counter {
+      margin-left: auto;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1 id="titleLbl"></h1>
+      <div class="summary" id="descLbl"></div>
+      <div class="status" id="statusLbl">Prêt pour l'explication visuelle et vocale.</div>
+    </div>
+
+    <div class="scene-tabs" id="sceneTabs"></div>
+
+    <div class="canvas-box">
+      <canvas id="sceneCanvas" width="1020" height="400"></canvas>
+    </div>
+
+    <div class="guide-box" id="guideLbl"></div>
+    <div class="sub-box" id="subLbl"></div>
+
+    <div class="controls">
+      <button class="btn" style="background:#334155;" onclick="prevScene()">⏮ Précédent</button>
+      <button class="btn" id="playBtn" style="background:#0284c7;" onclick="togglePlay()">⏸ Pause</button>
+      <button class="btn" style="background:#475569;" onclick="replayScene()">🔄 Rejouer</button>
+      <button class="btn" id="modeBtn" style="background:#0d9488;" onclick="toggleViewMode()">✏️ Voix : Guide de tracé</button>
+      <button class="btn" id="voiceBtn" style="background:#7c3aed;" onclick="toggleVoice()">🔊 Audio : Activé</button>
+      <button class="btn" style="background:#d97706;" onclick="testAudio()">🔔 Tester l'audio</button>
+      <button class="btn" style="background:#10b981;" onclick="nextScene()">Suivant ⏭</button>
+      <button class="btn" id="copyBtn" style="background:#059669;" onclick="copyCurrentText()">📋 Copier texte</button>
+      <span class="step-counter" id="stepLbl">1 / 9</span>
+    </div>
+  </div>
+
+  <script>
+    const SCENES = [
+      {
+        id: "gantt",
+        title: "1. Diagramme de GANTT - Planification des tâches et du temps",
+        summary: "Définition : Planning visuel sous forme de barres horizontales montrant la durée et l'enchaînement des tâches dans le temps. Objectif : Savoir quand chaque opération commence, quand elle finit et repérer immédiatement tout retard.",
+        voiceText: "Partie 1 : Diagramme de Gantt. Imaginez un calendrier de production dans un atelier. À gauche, on liste toutes les étapes du travail : commande client, carrosserie, peinture, assemblage final et contrôle qualité. En haut, on affiche les jours. Chaque barre colorée montre combien de temps dure chaque étape et à quel moment elle démarre. Cela permet de voir d'un seul coup d'œil si les étapes se suivent ou se chevauchent, et de vérifier si l'on respecte le délai de livraison.",
+        drawGuide: "Comment tracer un diagramme de Gantt : 1) Tracez un tableau avec les tâches en colonne à gauche et l'échelle du temps (jours ou semaines) en ligne horizontale en haut. 2) Pour chaque tâche, tracez une barre horizontale allant de sa date de début jusqu'à sa date de fin. 3) Vérifiez les dépendances : si une tâche attend la fin d'une autre, sa barre démarre juste après."
+      },
+      {
+        id: "pert",
+        title: "2. Méthode PERT - Réseau d'activités et chemin critique",
+        summary: "Définition : Schéma en réseau reliant les étapes par des flèches avec leur durée. Objectif : Calculer la durée totale minimale du projet et identifier le chemin critique (en rouge) qui n'accepte aucun retard.",
+        voiceText: "Partie 2 : Méthode PERT. Contrairement au Gantt, le PERT montre surtout les liens logiques entre les étapes. Chaque cercle est une étape et chaque flèche indique une tâche avec sa durée. En additionnant les durées de chaque parcours du début à la fin, le trajet le plus long s'appelle le chemin critique, ici en rouge. Si une seule tâche du chemin critique prend un jour de retard, toute la livraison est retardée. Les autres chemins ont une marge de sécurité.",
+        drawGuide: "Comment tracer un réseau PERT : 1) Dessinez des cercles (étapes) de gauche à droite, du début jusqu'à la livraison finale. 2) Reliez les étapes par des flèches indiquant l'ordre logique et écrivez la durée sur chaque flèche. 3) Calculez la somme des durées de tous les chemins possibles : coloriez en rouge le chemin ayant la somme la plus élevée, c'est le chemin critique."
+      },
+      {
+        id: "ishikawa",
+        title: "3. Diagramme d'ISHIKAWA (5M) - Analyse des causes de défauts",
+        summary: "Définition : Schéma en arête de poisson qui classe toutes les causes possibles d'un problème en 5 familles (les 5M). Objectif : Ne rien oublier lors de la recherche des causes d'un défaut de fabrication.",
+        voiceText: "Partie 3 : Diagramme d'Ishikawa, appelé aussi diagramme en arête de poisson ou méthode des 5M. Lorsqu'une pièce sort défectueuse, on inscrit le défaut à droite, à la tête du poisson. Ensuite, on cherche toutes les causes possibles en les rangeant dans cinq grandes familles : la Matière première, les Machines et outillages, la Main-d'œuvre, le Milieu de travail comme la température ou l'éclairage, et la Méthode ou les réglages appliqués.",
+        drawGuide: "Comment tracer un diagramme d'Ishikawa : 1) Tracez une grande flèche horizontale pointant vers la droite où vous écrivez le problème dans un cadre. 2) Tracez 5 arêtes obliques reliées à l'axe central : Matière, Machines, Main-d'œuvre, Milieu et Méthode. 3) Ajoutez des petites branches horizontales sur chaque famille pour noter les causes précises trouvées en équipe."
+      },
+      {
+        id: "pareto",
+        title: "4. Diagramme de PARETO - Règle 80 / 20 et priorisation",
+        summary: "Définition : Graphique combinant des barres décroissantes et une courbe de pourcentage cumulé. Objectif : Appliquer la loi des 80/20 pour attaquer en priorité les 20 % de causes qui génèrent 80 % des défauts.",
+        voiceText: "Partie 4 : Diagramme de Pareto ou règle des 80 / 20. Dans un atelier, tous les défauts n'ont pas la même importance. Le diagramme de Pareto classe les défauts du plus fréquent au moins fréquent. La courbe orange additionne les pourcentages au fur et à mesure. Dès que la courbe atteint 80 %, on sait exactement quels sont les deux ou trois défauts majeurs à corriger en priorité pour éliminer la quasi-totalité des pertes.",
+        drawGuide: "Comment tracer un diagramme de Pareto : 1) Comptez la fréquence de chaque défaut et classez-les obligatoirement du plus grand au plus petit. 2) Tracez les barres verticales de gauche à droite selon leur valeur. 3) Calculez le pourcentage cumulé de chaque barre, tracez la courbe au-dessus et repérez la zone sous la barre des 80 %."
+      },
+      {
+        id: "five_why",
+        title: "5. Technique des 5 POURQUOI (5 WHY) - Remonter à la cause racine",
+        summary: "Définition : Méthode d'interrogation successive consistant à poser la question « Pourquoi ? » environ 5 fois de suite. Objectif : Dépasser le symptôme visible pour éliminer définitivement la cause profonde.",
+        voiceText: "Partie 5 : Technique des 5 Pourquoi. Quand une machine s'arrête ou produit un défaut, il ne suffit pas de réparer vite fait ce que l'on voit. On pose la question Pourquoi une première fois, puis on reprend la réponse et on redemande Pourquoi, jusqu'à cinq fois. Par exemple : pourquoi la pièce est rayée ? Parce que l'outil frotte. Pourquoi il frotte ? Parce que le guide est desserré. En remontant jusqu'au manque de maintenance préventive, on règle le problème à la source.",
+        drawGuide: "Comment tracer une chaîne des 5 Pourquoi : 1) Écrivez le problème constaté dans un premier cadre en haut. 2) Tracez une flèche vers le bas avec « Pourquoi ? » et écrivez la cause directe dans un deuxième cadre. 3) Répétez l'opération de cadre en cadre jusqu'à atteindre la cause racine (souvent au 4e ou 5e niveau), puis encadrez-la en vert."
+      },
+      {
+        id: "pdca",
+        title: "6. Roue de DEMING (PDCA) - Amélioration continue de la qualité",
+        summary: "Définition : Méthode cyclique en 4 phases : Plan (Planifier), Do (Réaliser), Check (Vérifier), Act (Agir/Standardiser). Objectif : Piloter tout projet d'amélioration de façon structurée et durable.",
+        voiceText: "Partie 6 : Roue de Deming ou cycle PDCA. C'est le moteur de l'amélioration continue. Première étape, Plan : on analyse le problème et on prépare un plan d'action. Deuxième étape, Do : on applique la solution sur le terrain à petite échelle. Troisième étape, Check : on mesure et on vérifie si les résultats sont bons. Quatrième étape, Act : si ça marche, on généralise la nouvelle méthode à tout l'atelier, puis on relance un nouveau cycle.",
+        drawGuide: "Comment tracer la roue PDCA : 1) Tracez un grand cercle divisé en quatre parts égales et placez une cale en dessous pour montrer que le progrès ne recule pas. 2) Notez dans le sens des aiguilles d'une montre : Plan (Planifier), Do (Faire), Check (Vérifier) et Act (Agir). 3) Tracez des flèches circulaires autour pour illustrer la répétition continue."
+      },
+      {
+        id: "kaizen",
+        title: "7. Méthode KAIZEN - Amélioration continue par petits pas",
+        summary: "Définition : Philosophie japonaise (Kai = changement, Zen = meilleur) basée sur des améliorations simples, rapides et peu coûteuses réalisées au quotidien par toute l'équipe. Objectif : Éliminer les gaspillages (Muda) sans attendre de gros investissements.",
+        voiceText: "Partie 7 : La méthode Kaizen. En japonais, Kai signifie changement et Zen signifie meilleur. Contrairement aux grandes révolutions techniques qui coûtent cher, le Kaizen consiste à faire chaque jour de petites améliorations simples avec les idées des opérateurs sur le terrain. Par exemple : rapprocher un outil pour éviter dix pas inutiles, ajouter un détrompeur ou simplifier un réglage. Additionnés chaque semaine, ces petits progrès transforment la productivité et la qualité.",
+        drawGuide: "Comment représenter un chantier Kaizen : 1) Tracez un escalier montant illustrant la progression continue étape par étape, avec un palier de standardisation après chaque marche. 2) Ou réalisez une fiche Kaizen « Avant / Après » : à gauche le problème observé avec les pertes de temps, à droite la solution simple mise en place et les gains mesurés."
+      },
+      {
+        id: "five_s",
+        title: "8. Méthode des 5S - Organisation et propreté du poste de travail",
+        summary: "Définition : Méthode japonaise en 5 actions : Seiri (Trier), Seiton (Ranger), Seiso (Nettoyer), Seiketsu (Standardiser), Shitsuke (Respecter). Objectif : Garantir un poste sûr, propre et efficace où chaque outil est trouvé en moins de 30 secondes.",
+        voiceText: "Partie 8 : La méthode des 5S. Un poste de travail encombré génère des pertes de temps, des pannes et des accidents. Les 5S agissent en cinq étapes logiques : 1. Seiri, Trier : on garde uniquement l'utile et on jette ou stocke ailleurs l'inutile. 2. Seiton, Ranger : une place pour chaque chose et chaque chose à sa place, avec des marquages au sol ou sur panneau. 3. Seiso, Nettoyer : nettoyer la machine permet aussi de détecter les fuites ou fissures. 4. Seiketsu, Standardiser : fixer des règles visuelles claires. 5. Shitsuke, Respecter : maintenir cette discipline chaque jour.",
+        drawGuide: "Comment tracer le schéma des 5S : 1) Dessinez une roue ou une pyramide à 5 niveaux numérotés de 1 à 5. 2) Inscrivez chaque S avec son verbe d'action : 1. Seiri (Trier), 2. Seiton (Ranger), 3. Seiso (Nettoyer), 4. Seiketsu (Standardiser), 5. Shitsuke (Respecter / Pérenniser). 3) Reliez le 5e S au 1er par une flèche de suivi régulier (audit 5S)."
+      },
+      {
+        id: "madec",
+        title: "9. Méthode MADEC - Analyse d'une défaillance et décision d'action",
+        summary: "Définition : Démarche structurée de maintenance et qualité : M (Mise en évidence), A (Analyse), D (Diagnostic), E (Éradication), C (Contrôle). Objectif : Traiter méthodiquement une panne ou non-conformité jusqu'à sa suppression définitive.",
+        voiceText: "Partie 9 : La méthode MADEC. Utilisée en maintenance industrielle et en qualité, elle guide le technicien face à une panne ou un défaut grave en cinq étapes rigoureuses. M pour Mise en évidence : observer et décrire précisément l'anomalie sur le terrain. A pour Analyse : collecter les données et identifier les causes possibles. D pour Diagnostic : vérifier et confirmer la vraie cause racine. E pour Éradication : réparer et mettre en place l'action corrective définitive. Enfin, C pour Contrôle : vérifier dans le temps que la machine fonctionne parfaitement et que le défaut a disparu.",
+        drawGuide: "Comment tracer le logigramme MADEC : 1) Tracez 5 blocs alignés horizontalement ou verticalement reliés par des flèches de progression. 2) Notez les 5 lettres : M (Mise en évidence du défaut), A (Analyse des causes), D (Diagnostic de la cause réelle), E (Éradication / Action corrective), C (Contrôle d'efficacité). 3) Ajoutez une boucle de retour de C vers A si le contrôle révèle que le problème persiste."
+      }
+    ];
+
+    let currentScene = 0;
+    let progress = 0.0;
+    let playing = true;
+    let voiceEnabled = true;
+    let viewMode = "explain";
+
+    const canvas = document.getElementById("sceneCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function getActiveSpokenText(scene) {
+      return viewMode === "draw_guide" ? scene.drawGuide : scene.voiceText;
+    }
+
+    function stopAudio
